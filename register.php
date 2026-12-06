@@ -15,8 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $role = strtolower(trim($_POST['role'] ?? ''));
     $program = trim($_POST['program'] ?? '');
     
-    // Binago natin para student at admin lang ang payagan
-    $allowedRoles = ['student', 'admin'];
+    $allowedRoles = ['student'];
 
     if (
         $student_no === '' ||
@@ -79,7 +78,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 15px;
+    padding: 20px;
 }
 
 .register-container {
@@ -89,7 +88,7 @@ body {
 
 .register-card {
     background: #ffffff;
-    padding: 30px 28px;
+    padding: 20px 32px;
     border-radius: 16px;
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
     width: 100%;
@@ -97,18 +96,18 @@ body {
 
 .header {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 28px;
 }
 
 .logo {
-    width: 65px;
-    height: 65px;
+    width: 80px;
+    height: 80px;
     background: transparent;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 0 auto 10px;
+    margin: 0 auto 15px;
     overflow: hidden;
 }
 
@@ -122,35 +121,35 @@ body {
 .header h1 {
     font-family: 'Bricolage Grotesque', sans-serif;
     color: #4C0808;
-    font-size: 22px;
-    margin-bottom: 4px;
+    font-size: 23px;
+    margin-bottom: 7px;
 }
 
 .header p {
-    color: #667085;
-    font-size: 12px;
+    color: #777777;
+    font-size: 13px;
     line-height: 1.4;
 }
 
 .form-group {
-    margin-bottom: 12px;
+    margin-bottom: 17px;
 }
 
 label {
     display: block;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: bold;
     color: #4C0808;
-    margin-bottom: 4px;
+    margin-bottom: 7px;
 }
 
 input, select {
     width: 100%;
-    padding: 10px 12px;
+    padding: 12px 13px;
     border: 1px solid #dedede;
     border-radius: 7px;
     font-family: 'Figtree', sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     background: #fafafa;
     outline: none;
     transition: 0.2s;
@@ -158,23 +157,45 @@ input, select {
 
 input:focus, select:focus {
     border-color: #4C0808;
-    box-shadow: 0 0 0 3px rgba(76, 8, 8, 0.12);
+    box-shadow: 0 0 0 3px rgba(76, 8, 8, 0.10);
     background: #ffffff;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #4C0808;
+    display: flex;
+    align-items: center;
+    padding: 0;
 }
 
 button[type="submit"] {
     width: 100%;
-    padding: 11px;
+    padding: 13px;
     background: #4C0808;
     color: #ffffff;
     border: none;
     border-radius: 7px;
     font-family: 'Figtree', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
     transition: 0.2s;
-    margin-top: 4px;
+    margin-top: 5px;
 }
 
 button[type="submit"]:hover {
@@ -184,23 +205,22 @@ button[type="submit"]:hover {
 .error {
     background: #FDE8E8;
     color: #B42318;
-    padding: 9px 11px;
+    padding: 11px;
     border-radius: 7px;
-    font-size: 12px;
-    margin-bottom: 12px;
-    border: 1px solid #F8B4B4;
+    font-size: 13px;
+    margin-bottom: 17px;
 }
 
 .login-link {
     text-align: center;
-    margin-top: 16px;
-    font-size: 12px;
-    color: #667085;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #777777;
 }
 
 .login-link a {
     color: #4C0808;
-    font-weight: 600;
+    font-weight: bold;
     text-decoration: none;
 }
 
@@ -212,7 +232,7 @@ button[type="submit"]:hover {
     text-align: center;
     color: #E8D5A5;
     font-size: 11px;
-    margin-top: 15px;
+    margin-top: 20px;
     line-height: 1.5;
 }
 
@@ -222,6 +242,15 @@ button[type="submit"]:hover {
 
 .program-group.show {
     display: block;
+}
+
+@media (max-width: 480px) {
+    .register-card {
+        padding: 28px 22px;
+    }
+    .header h1 {
+        font-size: 20px;
+    }
 }
 </style>
 </head>
@@ -242,34 +271,40 @@ button[type="submit"]:hover {
             <div class="error"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
         <?php endif; ?>
 
-        <form method="POST" action="">
+        <form method="POST" action="" autocomplete="off">
             <div class="form-group">
                 <label for="student_no">Student / Employee Number</label>
-                <input type="text" id="student_no" name="student_no" placeholder="e.g. 2026-00123" value="<?= old('student_no') ?>" required>
+                <input type="text" id="student_no" name="student_no" placeholder="e.g. 23-01243" value="<?= old('student_no') ?>" autocomplete="off" required>
             </div>
 
             <div class="form-group">
                 <label for="full_name">Full Name</label>
-                <input type="text" id="full_name" name="full_name" placeholder="e.g. Juan Dela Cruz" value="<?= old('full_name') ?>" required>
+                <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" value="<?= old('full_name') ?>" autocomplete="off" required>
             </div>
 
-            <div class="form-group">
+           <div class="form-group">
                 <label for="role">Account Role</label>
                 <select id="role" name="role" required>
-                    <option value="">-- Select Role --</option>
-                    <option value="student" <?= ($_POST['role'] ?? '') === 'student' ? 'selected' : '' ?>>Student</option>
-                    <option value="admin" <?= ($_POST['role'] ?? '') === 'admin' ? 'selected' : '' ?>>Admin</option>
+                    <option value="student" selected>Student</option>
                 </select>
             </div>
 
             <div class="form-group program-group" id="programGroup">
                 <label for="program">Program / Department</label>
-                <input type="text" id="program" name="program" placeholder="e.g. BSIT" value="<?= old('program') ?>" maxlength="150">
+                <input type="text" id="program" name="program" placeholder="Enter your program (e.g. BSIT)" value="<?= old('program') ?>" maxlength="150" autocomplete="off">
             </div>
 
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Minimum 6 characters" minlength="6" required>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Minimum 6 characters" minlength="6" autocomplete="new-password" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('password', this)" aria-label="Toggle password visibility">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <button type="submit">Create Account</button>
@@ -304,6 +339,16 @@ document.addEventListener('DOMContentLoaded', function () {
     roleSelect.addEventListener('change', toggleProgramField);
     toggleProgramField();
 });
+
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const isPassword = input.type === 'password';
+    input.type = isPassword ? 'text' : 'password';
+
+    btn.innerHTML = isPassword
+        ? `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`
+        : `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+}
 </script>
 
 </body>

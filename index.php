@@ -144,7 +144,7 @@ input:focus {
 }
 
 .password-container input {
-    padding-right: 55px;
+    padding-right: 45px;
 }
 
 .toggle-password {
@@ -154,8 +154,8 @@ input:focus {
     border: none;
     cursor: pointer;
     color: #4C0808;
-    font-size: 13px;
-    font-weight: 600;
+    display: flex;
+    align-items: center;
     padding: 0;
 }
 
@@ -222,7 +222,6 @@ button[type="submit"]:hover {
             <div class="logo">
                 <img src="bcc-logo.png" alt="BCC Logo">
             </div>
-            <!-- Pinalitan na natin ng Welcome Back! para maging kamukha ng sa kanya -->
             <h1>Welcome Back!</h1>
             <p>Subject Checklist and Grade Monitor</p>
             <p>Binangonan Catholic College</p>
@@ -232,17 +231,22 @@ button[type="submit"]:hover {
             <div class="error"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
         <?php endif; ?>
 
-        <form method="POST" action="">
+        <form method="POST" action="" autocomplete="off">
             <div class="form-group">
                 <label for="student_no">Student / Employee Number</label>
-                <input type="text" id="student_no" name="student_no" placeholder="22-22222" required>
+                <input type="text" id="student_no" name="student_no" placeholder="Enter ID number" autocomplete="off" required>
             </div>
 
             <div class="form-group">
                 <label for="password">Password</label>
                 <div class="password-container">
-                    <input type="password" id="password" name="password" value="******" required>
-                    <button type="button" class="toggle-password" onclick="togglePassword()">Show</button>
+                    <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword('password', this)" aria-label="Toggle password visibility">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
                 </div>
             </div>
 
@@ -261,16 +265,14 @@ button[type="submit"]:hover {
 </div>
 
 <script>
-function togglePassword() {
-    const pwd = document.getElementById('password');
-    const btn = document.querySelector('.toggle-password');
-    if (pwd.type === 'password') {
-        pwd.type = 'text';
-        btn.textContent = 'Hide';
-    } else {
-        pwd.type = 'password';
-        btn.textContent = 'Show';
-    }
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const isPassword = input.type === 'password';
+    input.type = isPassword ? 'text' : 'password';
+
+    btn.innerHTML = isPassword
+        ? `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`
+        : `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
 }
 </script>
 
